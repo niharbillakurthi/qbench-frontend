@@ -1,0 +1,443 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/inter-tight';
+@import '@fontsource/jetbrains-mono/400.css';
+/*
+ ---break---
+ */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * QbitForce Learning design tokens
+ * --------------------------------
+ * Shell (header) follows the IBM Quantum Learning pattern: a dark platform bar with the
+ * product name on the left and Search / Sign in on the right, plus a tab row below it.
+ * Content uses the Q Bench brochure palette: deep navy ink, signal red used sparingly,
+ * cool white ground. Use token names (bg-surface, text-navy, ...) instead of raw hex.
+ */
+@theme {
+  /* Brand */
+  --color-navy: #0f1a8c; /* headings, primary buttons, links */
+  --color-navy-deep: #0a136b; /* hover / pressed, dark bands */
+  --color-signal: #e3160b; /* Q mark, laser, labels, active tab, focus ring. One or two per screen */
+
+  /* Shell (dark platform header, code blocks) */
+  --color-shell: #0b1020; /* top bar */
+  --color-shell-2: #121a33; /* tab row, code blocks */
+  --color-shell-line: #263052; /* dividers on dark */
+  --color-shell-text: #e6e9f5; /* text on dark */
+  --color-shell-mute: #a3abc8; /* secondary text on dark */
+  --color-link-on-dark: #9db1ff; /* links on dark (Sign in) */
+
+  /* Neutrals */
+  --color-ink: #0b1240;
+  --color-mute: #4a5272;
+  --color-line: #dce1eb;
+  --color-surface: #f2f4f8;
+  --color-soft: #e8ecf4;
+  --color-card: #ffffff;
+  --color-on-navy-mute: #c9cff2;
+
+  /* Status */
+  --color-success: #0f7b4a;
+  --color-warning: #b25e00;
+  --color-danger: #c4130a;
+
+  /* Type */
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Inter Tight Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  /* Radii */
+  --radius-card: 16px;
+  --radius-chip: 14px;
+
+  /* Shadows */
+  --shadow-panel: 0 20px 50px -24px rgb(11 18 64 / 0.35);
+  --shadow-card: 0 8px 24px -16px rgb(11 18 64 / 0.28);
+  --shadow-tag: 0 14px 30px -14px rgb(11 18 64 / 0.6);
+
+  /* Motion */
+  --animate-wheel: wheel 1.6s infinite;
+  --animate-ping-ring: ping-ring 1.8s infinite;
+
+  @keyframes wheel {
+    0% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(10px);
+      opacity: 0;
+    }
+  }
+  @keyframes ping-ring {
+    0% {
+      transform: scale(0.6);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(2.2);
+      opacity: 0;
+    }
+  }
+}
+
+.workflow-bead {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-signal);
+  box-shadow: 0 0 0 3px var(--color-surface);
+  transform: translate(-50%, -50%);
+  animation: workflow-bead-y 2.2s linear infinite;
+}
+
+@keyframes workflow-bead-y {
+  from { top: 0; }
+  to { top: 100%; }
+}
+
+@keyframes workflow-bead-x {
+  from { left: 0; }
+  to { left: 100%; }
+}
+
+@media (min-width: 1024px) {
+  .workflow-bead {
+    top: 50%;
+    left: 0;
+    animation-name: workflow-bead-x;
+  }
+}
+
+@layer base {
+  /* Header = 48px top bar + 48px tab row (+ safe area). */
+  :root {
+    --site-header-offset: calc(5rem + env(safe-area-inset-top, 0px));
+    --nav-gutter: 16px;
+    --page-gutter: 24px;
+    /* shadcn semantic tokens (mapped to QBench palette) */
+    --background: #f2f4f8;
+    --foreground: #0b1240;
+    --card: #ffffff;
+    --card-foreground: #0b1240;
+    --popover: #ffffff;
+    --popover-foreground: #0b1240;
+    --primary: #0f1a8c;
+    --primary-foreground: #ffffff;
+    --secondary: #e8ecf4;
+    --secondary-foreground: #0f1a8c;
+    --muted: #e8ecf4;
+    --muted-foreground: #4a5272;
+    --accent: #e8ecf4;
+    --accent-foreground: #0f1a8c;
+    --destructive: #c4130a;
+    --border: #dce1eb;
+    --input: #dce1eb;
+    --ring: #0f1a8c;
+    --radius: 1rem;
+  }
+  @media (min-width: 768px) {
+    :root {
+      --nav-gutter: 20px;
+      --page-gutter: 40px;
+    }
+  }
+  html {
+    scroll-padding-top: var(--site-header-offset);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-surface text-ink font-sans antialiased;
+    font-size: 17px;
+    line-height: 1.55;
+    overflow-x: clip;
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+  #main:focus {
+    outline: none;
+  }
+  #main:focus-visible {
+    outline: 3px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-navy;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+  *,
+  *::before,
+  *::after {
+    min-width: 0;
+  }
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer components {
+  .page-gutter {
+    padding-inline: var(--page-gutter);
+  }
+  .container-page {
+    @apply mx-auto w-full;
+    padding-inline: var(--page-gutter);
+  }
+  .band {
+    padding-block: 48px;
+  }
+  @media (min-width: 768px) {
+    .band {
+      padding-block: 72px;
+    }
+  }
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 font-bold tracking-[0.14em] text-signal uppercase;
+    font-size: 13px;
+  }
+  .type-hero {
+    @apply font-display font-bold text-navy;
+    font-size: 40px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  @media (min-width: 768px) {
+    .type-hero {
+      font-size: 64px;
+    }
+  }
+  .type-body {
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--color-ink);
+  }
+  .type-section {
+    @apply font-display font-bold text-navy;
+    font-size: 30px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  @media (min-width: 768px) {
+    .type-section {
+      font-size: 44px;
+    }
+  }
+  .type-intro {
+    font-size: 19px;
+    line-height: 1.5;
+  }
+  .type-card-title {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .type-card-text {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .type-stat {
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .type-stat-label {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .type-small {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .card-surface {
+    @apply rounded-card border border-line bg-card p-7;
+  }
+  .section-gap {
+    margin-top: 24px;
+  }
+  .eyebrow {
+    @apply font-bold uppercase tracking-[0.16em] text-navy;
+    font-size: 13px;
+  }
+  .label-signal {
+    @apply font-bold uppercase tracking-[0.14em] text-signal;
+    font-size: 13px;
+  }
+  .glass {
+    background: rgb(255 255 255 / 0.86);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  /* Textbook reading styles for chapter bodies (see features/course/reader/Book.jsx) */
+  .book {
+    font-size: 17.5px;
+    line-height: 1.75;
+    color: var(--color-ink);
+  }
+  .book > p,
+  .book > ul,
+  .book > ol {
+    margin: 0 0 1.15em;
+    max-width: 68ch;
+  }
+  .book > h3 {
+    @apply font-display text-navy;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 2.2em 0 0.6em;
+  }
+  .book > h3:first-child {
+    margin-top: 0;
+  }
+  .book ul {
+    list-style: disc;
+    padding-left: 1.3em;
+  }
+  .book ol {
+    list-style: decimal;
+    padding-left: 1.3em;
+  }
+  .book li {
+    margin: 0.35em 0;
+    padding-left: 0.2em;
+  }
+  .book li::marker {
+    color: var(--color-navy);
+    font-weight: 700;
+  }
+  .book strong {
+    color: var(--color-navy);
+    font-weight: 650;
+  }
+  .book a {
+    color: var(--color-navy);
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+  .book :not(pre) > code {
+    @apply rounded bg-soft px-1.5 py-0.5 text-navy;
+    font-size: 0.86em;
+  }
+}
+
+@layer utilities {
+  /* Clears fixed header; !important so py-/pt- on the same node cannot drop it. */
+  .page-under-header {
+    padding-top: var(--site-header-offset) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/*
+ ---break---
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes marquee-vertical {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes chip-pan {
+    from {
+      transform: scale(1.08) translateX(0);
+    }
+    to {
+      transform: scale(1.08) translateX(-6%);
+    }
+  }
+  --animate-shine: shine var(--duration) infinite linear
+;
+  @keyframes shine {
+  0% {
+    background-position: 0% 0%;
+    }
+  50% {
+    background-position: 100% 100%;
+    }
+  to {
+    background-position: 0% 0%;
+    }
+  }}
